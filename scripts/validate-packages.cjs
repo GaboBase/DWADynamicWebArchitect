@@ -427,8 +427,8 @@ checkAntigravityMcpConfig(ROOT, 'root');
 checkHooksConfig(ROOT, 'root');
 checkMarkdownLinks(ROOT, 'root', walkRootFiles(ROOT));
 checkPrivatePathLeaks(ROOT, 'root', walkRootFiles(ROOT));
-if (!fs.existsSync(path.join(ROOT, 'ANTIGRAVITY_HANDOFF.md'))) {
-  errors.push('[root] Missing ANTIGRAVITY_HANDOFF.md');
+if (!fs.existsSync(path.join(ROOT, 'MULTI_HOST_HANDOFF.md'))) {
+  errors.push('[root] Missing MULTI_HOST_HANDOFF.md');
 }
 runMcpSmoke(ROOT, 'root');
 
@@ -455,7 +455,7 @@ for (const target of requiredTargets) {
       assertRelativeAsset(dir, manifest.logo, 'dist/targets/antigravity/plugin.json logo');
     }
     if (!fs.existsSync(path.join(dir, 'hooks.json'))) errors.push('[antigravity] Missing hooks.json');
-    if (!fs.existsSync(path.join(dir, 'ANTIGRAVITY_HANDOFF.md'))) errors.push('[antigravity] Missing ANTIGRAVITY_HANDOFF.md');
+    if (!fs.existsSync(path.join(dir, 'MULTI_HOST_HANDOFF.md'))) errors.push('[antigravity] Missing MULTI_HOST_HANDOFF.md');
     checkHooksConfig(dir, 'antigravity');
     checkAntigravityMcpConfig(dir, 'antigravity');
     runMcpSmoke(dir, 'antigravity');

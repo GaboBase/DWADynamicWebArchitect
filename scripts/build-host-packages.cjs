@@ -123,6 +123,7 @@ function copySharedRuntimePayload(targetDir, options = {}) {
   copyFile(path.join(ROOT, 'README.md'), path.join(targetDir, 'README.md'));
   copyFile(path.join(ROOT, 'ARCHITECTURE.md'), path.join(targetDir, 'ARCHITECTURE.md'));
   copyFile(path.join(ROOT, 'architecture-manifest.json'), path.join(targetDir, 'architecture-manifest.json'));
+  copyFile(path.join(ROOT, 'MULTI_HOST_HANDOFF.md'), path.join(targetDir, 'MULTI_HOST_HANDOFF.md'));
 }
 
 function buildAntigravityTarget() {
@@ -132,7 +133,6 @@ function buildAntigravityTarget() {
   copyFile(path.join(ROOT, 'mcp_config.json'), path.join(dir, 'mcp_config.json'));
   copyFile(path.join(ROOT, 'hooks.json'), path.join(dir, 'hooks.json'));
   copyFile(path.join(ROOT, '.codex-plugin', 'plugin.json'), path.join(dir, '.codex-plugin', 'plugin.json'));
-  copyFile(path.join(ROOT, 'ANTIGRAVITY_HANDOFF.md'), path.join(dir, 'ANTIGRAVITY_HANDOFF.md'));
   writeInventory(dir, 'antigravity');
   return dir;
 }

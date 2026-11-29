@@ -22,7 +22,7 @@ const INCLUDE_PATHS = [
   'README.md',
   'ARCHITECTURE.md',
   'architecture-manifest.json',
-  'ANTIGRAVITY_HANDOFF.md',
+  'MULTI_HOST_HANDOFF.md',
   'agents',
   'assets',
   'rules',
