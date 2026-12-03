@@ -58,7 +58,18 @@ node bin/dwa.cjs sync ./mi-proyecto
 
 # 7. Evaluar migracion evolutiva con Guardarraíl de Costo de Transición
 node bin/dwa.cjs migrate monorepo-workspaces --dir ./mi-proyecto --reason "Adding admin portal and shared UI package"
+
+# 8. Generar diagrama arquitectónico (Mermaid / ASCII)
+node bin/dwa.cjs diagram ./mi-proyecto
 ```
+
+---
+
+## Servidor MCP (`dwa`) y Boundary Guard (`hooks.json`)
+
+- **Servidor MCP (`src/mcp/server.cjs`):** Expone `6` herramientas deterministas: `dwa_classify`, `dwa_place_file`, `dwa_audit`, `dwa_promote_preview`, `dwa_migrate_check` y `dwa_diagram`.
+- **Hook `PostToolUse` (`hooks.json`):** Ejecuta `node scripts/dwa-boundary-guard.cjs` en modo no destructivo cuando existe `architecture-manifest.json` (o `DWA_BOUNDARY_GUARD=1`).
+- **Empaquetado Multi-Host:** `npm run build:targets` y `npm run validate:packages` generan y validan los 5 targets en `dist/targets/` (`antigravity`, `gemini-cli`, `openai-chatgpt`, `opencode`, `vscode-codex`).
 
 ---
 
@@ -70,4 +81,4 @@ npm run validate  # Validador de manifiestos Antigravity/Codex, SKILL.md, schema
 npm run self:audit # Dogfooding: DWA audita su propia arquitectura
 ```
 
-Para la especificación técnica exhaustiva, consulta [docs/TOOL_SPECIFICATION.md](./docs/TOOL_SPECIFICATION.md) y [portable-adapters/README.md](./portable-adapters/README.md).
+Para la especificación técnica exhaustiva, consulta [docs/README.md](./docs/README.md), [docs/TOOL_SPECIFICATION.md](./docs/TOOL_SPECIFICATION.md), [docs/02-adapters-and-hooks.md](./docs/02-adapters-and-hooks.md) y [portable-adapters/README.md](./portable-adapters/README.md).
