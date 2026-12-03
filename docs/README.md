@@ -9,6 +9,8 @@
 - [rules/AGENTS.md](../rules/AGENTS.md) — Reglas de gobernanza arquitectónica.
 - [ARCHITECTURE.md](../ARCHITECTURE.md) — Arquitectura propia del repositorio DWA.
 
+- [REPOSITORY-REFERENCE.md](REPOSITORY-REFERENCE.md) — Manual técnico: Inventario documental, arquitectura, CLI/MCP, efectos de sync y distribución.
+
 ## Guías Modulares (`docs/`)
 
 | Documento | Propósito |
