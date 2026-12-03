@@ -8,33 +8,42 @@
   :root {
     --bg: #0b101b; --panel: #111827; --card: #161f33; --border: #26334d;
     --ink: #eef2ff; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8;
-    --code-bg: #090d16; --hover: #1e293b;
+    --code-bg: #090d16; --hover: #1e293b; --ok: #10b981;
   }
   body.light {
     --bg: #f8fafc; --panel: #ffffff; --card: #f1f5f9; --border: #cbd5e1;
     --ink: #0f172a; --muted: #475569; --accent: #0284c7; --accent2: #4f46e5;
-    --code-bg: #e2e8f0; --hover: #e2e8f0;
+    --code-bg: #e2e8f0; --hover: #e2e8f0; --ok: #059669;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); display: flex; height: 100vh; overflow: hidden; line-height: 1.65; }
   aside { width: 320px; min-width: 260px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
-  .brand { padding: 18px 16px; border-bottom: 1px solid var(--border); }
+  .brand { padding: 16px; border-bottom: 1px solid var(--border); }
   .brand h1 { font-size: 15px; font-weight: 700; color: var(--ink); }
   .brand p { font-size: 11px; color: var(--accent); margin-top: 3px; }
-  .controls { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; }
+  .controls { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; gap: 6px; }
   .controls input { flex: 1; background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 12px; }
-  .controls button { background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
+  .controls button { background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 11.5px; cursor: pointer; }
   nav { flex: 1; overflow-y: auto; padding: 10px 8px; }
   .group-label { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 10px 10px 4px; font-weight: 700; }
-  .nav-item { display: block; width: 100%; text-align: left; background: transparent; border: none; color: var(--muted); padding: 7px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-item { display: block; width: 100%; text-align: left; background: transparent; border: none; color: var(--muted); padding: 6px 10px; border-radius: 6px; font-size: 12.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nav-item:hover { background: var(--hover); color: var(--ink); }
   .nav-item.active { background: rgba(56,189,248,.14); color: var(--accent); font-weight: 600; }
-  main { flex: 1; overflow-y: auto; padding: 28px 40px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 22px; gap: 12px; flex-wrap: wrap; }
+  main { flex: 1; overflow-y: auto; padding: 24px 38px; scroll-behavior: smooth; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn-sm { background: var(--card); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; }
+  .btn-sm:disabled { opacity: .45; cursor: not-allowed; }
   .badge { font-size: 11px; background: var(--card); border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; color: var(--muted); }
-  article { max-width: 920px; }
-  article h1 { font-size: 26px; margin: 0 0 14px; color: var(--ink); }
-  article h2 { font-size: 19px; margin: 26px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 5px; color: var(--accent); }
+  .toc-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; }
+  .toc-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .toc-links { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .toc-link { font-size: 11.5px; color: var(--accent); cursor: pointer; text-decoration: none; border-bottom: 1px dotted transparent; }
+  .toc-link:hover { border-bottom-color: var(--accent); }
+  .toc-link.lvl3 { opacity: .85; font-size: 11px; }
+  article { max-width: 940px; }
+  article h1 { font-size: 25px; margin: 0 0 14px; color: var(--ink); }
+  article h2 { font-size: 18.5px; margin: 24px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 5px; color: var(--accent); }
   article h3 { font-size: 15px; margin: 18px 0 8px; color: var(--accent2); }
   article p { margin: 10px 0; }
   article ul, article ol { margin: 10px 0 10px 22px; }
@@ -43,9 +52,22 @@
   article code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; }
   article pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; margin: 14px 0; }
   article pre code { background: transparent; padding: 0; font-size: 12.5px; }
+  .diagram-card { border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: 12px 14px; margin: 14px 0; }
+  .diagram-head { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ok); font-weight: 700; margin-bottom: 8px; }
+  .diagram-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .d-node { background: var(--panel); border: 1px solid var(--accent); color: var(--ink); padding: 3px 9px; border-radius: 6px; font-size: 11.5px; }
+  .d-arrow { color: var(--accent); font-weight: 700; font-size: 12px; }
   article table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
   article th, article td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
   article th { background: var(--card); color: var(--accent); }
+  a.wiki-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(56,189,248,.45); cursor: pointer; font-weight: 500; }
+  a.wiki-link:hover { border-bottom-color: var(--accent); background: rgba(56,189,248,.1); }
+  .ext-ref { color: var(--muted); border-bottom: 1px dashed var(--border); }
+  .backlinks { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--border); max-width: 940px; }
+  .backlinks h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+  .backlink-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .backlink-chip { background: var(--card); border: 1px solid var(--border); color: var(--accent); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+  .backlink-chip:hover { border-color: var(--accent); }
   @media (max-width: 820px) { body { flex-direction: column; } aside { width: 100%; height: 42vh; } main { padding: 18px; } }
 </style>
 </head>
@@ -61,57 +83,139 @@
   </div>
   <nav id="nav"></nav>
 </aside>
-<main>
+<main id="main-pane">
   <div class="topbar">
-    <span class="badge" id="doc-path">—</span>
-    <span class="badge" id="doc-count">0 documentos</span>
+    <div class="topbar-left">
+      <button class="btn-sm" id="back-btn" disabled title="Documento anterior">← Atrás</button>
+      <span class="badge" id="doc-path">—</span>
+    </div>
+    <div class="topbar-right">
+      <span class="badge" id="doc-count">0 documentos</span>
+    </div>
+  </div>
+  <div class="toc-box" id="toc-box" hidden>
+    <div class="toc-title">Tabla de Contenidos</div>
+    <div class="toc-links" id="toc-links"></div>
   </div>
   <article id="content"></article>
+  <section class="backlinks" id="backlinks-box" hidden>
+    <h4>Referencias entrantes (Backlinks)</h4>
+    <div class="backlink-list" id="backlink-list"></div>
+  </section>
 </main>
 <script id="docs-payload" type="application/json">[{"id": "doc_1", "group": "Raíz y Gobernanza", "path": "README.md", "title": "Dynamic Web Architect (DWA v2.0)", "bytes": 5696, "content": "# Dynamic Web Architect (DWA v2.0)\n\n> **Motor determinista de arquitectura web, scaffolding inicial, enrutamiento dinámico de archivos (`place-file`), promoción por acoplamiento compartido (`promote`), linter estructural DAG (`audit`) y gobierno evolutivo (`sync` / `migrate`).**\n> Compatible con **Antigravity**, **OpenAI Codex**, **ChatGPT** y **Visual Studio Code** mediante `/dynamic-web-architect` y activación automática.\n\n---\n\n## Capacidades Principales\n\n1. **Matriz de Decisión Multi-Eje (6 Patrones Canónicos + 14 Frameworks)**:\n   - `classic-by-type` · `atomic-design` · `feature-driven-screaming` · `hexagonal-clean` · `modular-monolith-fullstack` · `monorepo-workspaces`.\n   - Armonización automática con frameworks de rutas por archivos (**Routing Shell Pattern** para Next.js App/Pages Router, Astro, Nuxt, SvelteKit).\n   - Detección automática de verticales reguladas (`healthcare`, `fintech`, `ecommerce`, `saas`) y fronteras seguras para SDKs de IA (`@google/genai`, `openai`).\n2. **Gobernanza de Nomenclatura, Barriles y Aliases JSONC**:\n   - Directorios `kebab-case`, componentes `PascalCase`, hooks `useCamelCase`, sufijos semánticos explícitos (`*.service.ts`, `*.use-case.ts`, `*.schema.ts`, `*.types.ts`, `*.util.ts`), rechazo de carpetas genéricas (`helpers/`, `misc/`, `common/`).\n   - Barriles `index.ts` restringidos a fronteras públicas de feature/paquete para proteger *tree-shaking* y Server Components de Next.js.\n   - Lectura nativa de `tsconfig.json`/`jsconfig.json` como **JSONC** para resolver aliases `@/*`.\n3. **Gestión Dinámica del Ciclo de Vida**:\n   - `place-file`: Asigna ruta canónica normalizada con justificación e impacto en barriles.\n   - `promote`: Detecta acoplamiento entre `>=2` features, mueve el recurso a `src/shared/` o `src/core/` y reescribe todas las importaciones de forma segura (`dry-run` por defecto, `--apply` para ejecutar).\n   - `audit`: Linter estático real con **Health Score (0–100)** que detecta violaciones DAG, imports cruzados entre features, ciclos DFS, carpetas con `>10` archivos sueltos, barriles internos ilegales, imports `../../../`, fugas de SDKs server-only en `\"use client\"` y SDKs Gemini deprecados (`@google/generative-ai`).\n   - `sync`: Reconcilia `architecture-manifest.json` (con checksum SHA-256) y `ARCHITECTURE.md` preservando notas ADR humanas.\n   - `migrate`: Evalúa migraciones de patrón bajo el **Guardarraíl de Costo de Transición** evitando sobre-reingeniería prematura.\n\n---\n\n## Instalación Rápida por Plataforma\n\n| Plataforma | Cómo Instalar | Cómo Invocar |\n| :--- | :--- | :--- |\n| **Antigravity** | Ejecutar `npm run sync:global` (instala el plugin en `~/.gemini/config/plugins/dynamic-web-architect/`) | `/dynamic-web-architect` o lenguaje natural |\n| **OpenAI Codex** | Usar el paquete con `.codex-plugin/plugin.json` o copiar `skills/dynamic-web-architect/` a `.agents/skills/` | `$dynamic-web-architect` o `/dynamic-web-architect` |\n| **ChatGPT** | Copiar `portable-adapters/chatgpt/GPT_INSTRUCTIONS.md` en tu Custom GPT o Project Instructions | `/dynamic-web-architect` o lenguaje natural |\n| **VS Code** | Copiar `.github/prompts/dynamic-web-architect.prompt.md` y `.github/instructions/dynamic-web-architect.instructions.md` a tu repo | `/dynamic-web-architect` en Copilot Chat + Tasks |\n\n---\n\n## Uso del CLI Determinista (Node >= 18, 0 Dependencias)\n\n```bash\n# 1. Clasificar un proyecto\nnode bin/dwa.cjs classify --context \"SaaS clinico con pacientes, citas, facturacion y Gemini AI en Next.js App Router\"\n\n# 2. Previsualizar (dry-run) o materializar (--apply) scaffolding completo\nnode bin/dwa.cjs init ./mi-proyecto --context \"SaaS clinico en Next.js App Router\" --apply\n\n# 3. Enrutar un archivo nuevo\nnode bin/dwa.cjs place-file InvoiceTable.tsx --feature billing --dir ./mi-proyecto\n\n# 4. Auditar fronteras DAG, ciclos, nomenclatura y seguridad\nnode bin/dwa.cjs audit ./mi-proyecto\n\n# 5. Promover un recurso compartido y reescribir imports\nnode bin/dwa.cjs promote src/features/billing/components/PriceBadge.tsx --dir ./mi-proyecto --apply\n\n# 6. Sincronizar manifiesto y ARCHITECTURE.md\nnode bin/dwa.cjs sync ./mi-proyecto\n\n# 7. Evaluar migracion evolutiva con Guardarraíl de Costo de Transición\nnode bin/dwa.cjs migrate monorepo-workspaces --dir ./mi-proyecto --reason \"Adding admin portal and shared UI package\"\n\n# 8. Generar diagrama arquitectónico (Mermaid / ASCII)\nnode bin/dwa.cjs diagram ./mi-proyecto\n```\n\n---\n\n## Servidor MCP (`dwa`) y Boundary Guard (`hooks.json`)\n\n- **Servidor MCP (`src/mcp/server.cjs`):** Expone `6` herramientas deterministas: `dwa_classify`, `dwa_place_file`, `dwa_audit`, `dwa_promote_preview`, `dwa_migrate_check` y `dwa_diagram`.\n- **Hook `PostToolUse` (`hooks.json`):** Ejecuta `node scripts/dwa-boundary-guard.cjs` en modo no destructivo cuando existe `architecture-manifest.json` (o `DWA_BOUNDARY_GUARD=1`).\n- **Empaquetado Multi-Host:** `npm run build:targets` y `npm run validate:packages` generan y validan los 5 targets en `dist/targets/` (`antigravity`, `gemini-cli`, `openai-chatgpt`, `opencode`, `vscode-codex`).\n\n---\n\n## Verificación y Pruebas\n\n```bash\nnpm test          # Suite completa node:test (clasificador, E2E lifecycle, migración, empaquetado)\nnpm run validate  # Validador de manifiestos Antigravity/Codex, SKILL.md, schema y adaptadores\nnpm run self:audit # Dogfooding: DWA audita su propia arquitectura\n```\n\nPara la especificación técnica exhaustiva, consulta [docs/README.md](./docs/README.md), [docs/TOOL_SPECIFICATION.md](./docs/TOOL_SPECIFICATION.md), [docs/02-adapters-and-hooks.md](./docs/02-adapters-and-hooks.md) y [portable-adapters/README.md](./portable-adapters/README.md).\n"}, {"id": "doc_2", "group": "Raíz y Gobernanza", "path": "ARCHITECTURE.md", "title": "ARCHITECTURE — dynamic-web-architect", "bytes": 2951, "content": "# ARCHITECTURE — dynamic-web-architect\n\n> Governed by **Dynamic Web Architect (DWA v2.0.0)**.\n> Source of truth: [`architecture-manifest.json`](./architecture-manifest.json) · Checksum: `e5baa96efd90`\n\n## 1. Architectural Profile\n\n| Dimension | Value |\n| :--- | :--- |\n| **Pattern** | `feature-driven-screaming` |\n| **Complexity Level** | `high` |\n| **Framework / Stack** | `node-backend` (`javascript`) |\n| **Routing Shell** | Disabled / Not applicable |\n| **Security Profile** | `standard`  |\n| **AI SDK Boundary** | None declared |\n| **Max Loose Files / Dir** | `10` |\n| **Promotion Threshold** | `>= 2` consumer modules |\n\n## 2. Unidirectional Dependency Graph (DAG)\n\n```mermaid\nflowchart TD\n  L1[\"src/core\"]\n  L2[\"src/features/*\"]\n  L2 --> L1\n```\n\n| Layer | Allowed Outbound Imports |\n| :--- | :--- |\n| `src/core` | `none` |\n| `src/features/*` | `src/core` |\n\n## 3. Structural Boundaries\n\n| Boundary Role | Canonical Path |\n| :--- | :--- |\n| `domainModules` | `src/features` |\n| `coreInfrastructure` | `src/core` |\n\n## 4. Active Domain Features\n\n- `auditing`\n- `evolution`\n- `routing`\n- `scaffolding`\n\n## 5. Naming & Barrel File Governance\n\n- **Directories**: kebab-case (e.g., user-profile/, billing-history/)\n- **Components**: PascalCase (e.g., UserCard.tsx, PaymentModal.vue)\n- **Hooks**: camelCase with mandatory use prefix (e.g., useAuthSession.ts)\n- **Services**: kebab-case with .service.<ext> or .api.<ext> suffix (e.g., checkout.service.ts)\n- **Use Cases**: kebab-case with .use-case.<ext> suffix (e.g., process-payment.use-case.ts)\n- **Schemas**: kebab-case with .schema.<ext> suffix (e.g., order.schema.ts)\n- **Types**: kebab-case with .types.<ext> suffix (e.g., customer.types.ts)\n- **Utilities**: kebab-case with .util.<ext> suffix (e.g., format-currency.util.ts)\n- **Tests**: co-located *.test.<ext> or *.spec.<ext> next to subject under test\n- **Barrel Policy (`feature-public-api-only`)**:\n  - Allowed: `src/features/*/index.cjs`\n  - Forbidden: `src/core/index.*`\n- **Path Aliases**: Language native\n\n## 6. Dynamic File Placement Rules\n\n1. **Co-location First**: Place files belonging to one business domain inside its feature/module folder.\n2. **Shared Coupling Promotion**: Never import internal files across sibling features. When `>= 2` modules need a resource, promote it via `/dynamic-web-architect promote <path>` (or `dwa promote <path>`) to `shared` or `core`.\n3. **No Dumping Grounds**: Never create `helpers/`, `misc/`, `common/`, or `temp/`.\n4. **Density Guardrail**: Subdivide any directory exceeding `10` loose files into cohesive subdirectories.\n\n## 7. Evolutionary Migration Triggers\n\n- **Next Pattern Candidate**: `monorepo-workspaces`\n- Add standalone VS Code extension or web visualizer app alongside CLI engine\n\n<!-- DWA:CUSTOM_NOTES_START -->\n## Project-Specific Architecture Decision Notes (ADRs)\n\n- Record custom exceptions or approved ADRs below this marker; `dwa sync` preserves this section verbatim.\n"}, {"id": "doc_3", "group": "Raíz y Gobernanza", "path": "MULTI_HOST_HANDOFF.md", "title": "Dynamic Web Architect (DWA v2.0) — Multi-Host Operational Handoff", "bytes": 5859, "content": "# Dynamic Web Architect (DWA v2.0) — Multi-Host Operational Handoff\n\nOperational setup, MCP wiring, CLI usage, plugin/permission management, and verification guide for **OpenAI Codex / ChatGPT**, **Claude Code**, **OpenCode**, **Gemini CLI**, **VS Code / GitHub Copilot**, and **Antigravity**.\n\n## 1. Plugin Architecture & Runtime Components\n\n- **Dual Manifests**: `plugin.json` (Antigravity / `agent-plugins.org/1.0.0` with `assets/logo.svg` and `suggestedPrompts`) and `.codex-plugin/plugin.json` (OpenAI Codex).\n- **Canonical Skill**: `skills/dynamic-web-architect/SKILL.md` (with references, examples, and `skills/dynamic-web-architect/scripts/dwa-runner.cjs`).\n- **Governing Master Agent**: `agents/dwa-master.md` (`subagent: true`, `model: inherit`).\n- **Governing Rules**: `rules/AGENTS.md` (plain Markdown, no YAML frontmatter, `<= 24,000` bytes).\n- **Deterministic CLI**: `bin/dwa.cjs` (`classify`, `init`, `place-file`, `promote`, `audit`, `sync`, `migrate`, `diagram`).\n- **Zero-Dependency Stdio MCP Server (`dwa`)**: `src/mcp/server.cjs` (read-only/preview by default).\n- **Safe `PostToolUse` Boundary Guard**: `hooks.json` -> `scripts/dwa-boundary-guard.cjs` (strictly read-only, exits `0`, inert on non-DWA workspaces lacking `architecture-manifest.json`, opt-out via `DWA_HOOK_DISABLED=1` or `DWA_BOUNDARY_GUARD=0`, opt-in override via `DWA_BOUNDARY_GUARD=1`).\n\n## 2. MCP Tools (`serverKey`: `dwa`) & Resource\n\nAll exposed MCP tools use `snake_case`, are read-only/preview by default, and satisfy `^[a-zA-Z0-9_-]{1,64}$`:\n\n| Tool | Behavior |\n| :--- | :--- |\n| `dwa_classify` | 6-axis complexity scoring, framework & pattern selection |\n| `dwa_place_file` | Canonical path, naming normalization, barrel impact (`apply: false`) |\n| `dwa_audit` | DAG, cycle, naming, barrel, density & AI/server leak linter |\n| `dwa_promote_preview` | Shared-coupling promotion preview with import rewrites (`apply: false`) |\n| `dwa_migrate_check` | Transition Cost Guardrail evaluation (`Strategic Value` vs `Transition Cost`) |\n| `dwa_diagram` | Mermaid DAG topology from manifest or classified preview |\n\nExposed MCP resource: `dwa://schema/architecture-manifest.json` (`schemas/architecture-manifest.schema.json`).\n\n## 3. Host Setup Matrix (`dist/targets/`)\n\nBuild self-contained multi-host targets via `npm run build:targets` (`node scripts/build-host-packages.cjs`):\n\n| Host / Environment | Generated Target | Native Config & Entrypoints | Install / Registration |\n| :--- | :--- | :--- | :--- |\n| **OpenAI Codex / ChatGPT (`codex` / `gpt`)** | `dist/targets/vscode-codex/` | `.codex-plugin/plugin.json`, `.mcp.json` (`node ./src/mcp/server.cjs`), `AGENTS.md` | Copy/install target or run `codex mcp add dwa -- node <TARGET_OR_REPO>/src/mcp/server.cjs`. |\n| **Claude Code (`claude`)** | `dist/targets/vscode-codex/` or repo root | `AGENTS.md`, `.mcp.json` (`mcpServers.dwa`) | Point `.mcp.json` or run `claude mcp add dwa -- node <TARGET_OR_REPO>/src/mcp/server.cjs`. |\n| **OpenCode** | `dist/targets/opencode/` | `opencode.json` (`mcp.dwa`), `.opencode/`, `AGENTS.md`, `.agents/skills/` | Open target or copy `opencode.json`, `.opencode/`, `AGENTS.md`, `.agents/skills/` into project. |\n| **Gemini CLI** | `dist/targets/gemini-cli/` | `gemini-extension.json` (`${extensionPath}/src/mcp/server.cjs`), `GEMINI.md`, `commands/dwa.toml` | Run `gemini extensions install <PATH_TO_TARGET>` or link target directory. |\n| **VS Code / GitHub Copilot** | `dist/targets/vscode-codex/` | `.vscode/mcp.json` (`${workspaceFolder}/src/mcp/server.cjs`), `.vscode/tasks.json`, `.github/` | Open target or merge `.vscode/mcp.json` and `.github/` into workspace. |\n| **Antigravity** | `dist/targets/antigravity/` | `plugin.json`, `mcp_config.json` (`${PLUGIN_ROOT}/src/mcp/server.cjs`), `hooks.json`, `agents/`, `rules/`, `skills/` | Run `agy plugin validate --strict dist/targets/antigravity` then `agy plugin install dist/targets/antigravity`. |\n\n## 4. Plugin & Permission Management (All Hosts)\n\n- **Read-Only Default & Mutation Gate**: All `dwa_*` MCP tools execute read-only (`apply: false`). Disk writes via `node bin/dwa.cjs ... --apply` require explicit user authorization.\n- **Antigravity (`agy plugin`)**: `agy plugin list [--json]`, `agy plugin validate --strict dist\\targets\\antigravity`, `agy plugin install <target>`, `agy plugin enable dynamic-web-architect`, `agy plugin disable dynamic-web-architect`, `agy plugin uninstall dynamic-web-architect`.\n- **OpenCode (`opencode.json` & `.opencode/agents/dynamic-web-architect.md`)**: Toggle `mcp.dwa.enabled` (`true` / `false`); subagent permissions enforce `edit: deny`, `bash: deny`, `skill: allow`.\n- **Gemini CLI (`gemini-extension.json`)**: Restrict or disable tools via `excludeTools: [...]`.\n- **OpenAI Codex / ChatGPT, Claude Code & VS Code Copilot**: Manage `dwa` MCP via `codex mcp` / `claude mcp`, `.mcp.json`, or VS Code Workspace Trust + `.vscode/mcp.json`. `.agents/plugins/marketplace.json` declares `policy.installation: \"AVAILABLE\"` and `policy.authentication: \"ON_USE\"`.\n- **Hook Permission & Opt-Out (`hooks.json`)**: `scripts/dwa-boundary-guard.cjs` (`PostToolUse`) is read-only, exits `0`, stays inert without `architecture-manifest.json`, and supports opt-out (`DWA_HOOK_DISABLED=1` or `DWA_BOUNDARY_GUARD=0`) or explicit override (`DWA_BOUNDARY_GUARD=1`).\n\n## 5. Build & Validation Commands\n\n### POSIX (`bash` / `zsh`)\n\n```bash\nnpm test\nnpm run build:targets\nnpm run validate:packages\n```\n\n### Windows PowerShell 5.1 (Safe Chaining — Never Use `&&`)\n\n```powershell\nnpm.cmd test; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnpm.cmd run build:targets; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnpm.cmd run validate:packages; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nagy plugin validate --strict dist\\targets\\antigravity; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n```\n"}, {"id": "doc_4", "group": "Raíz y Gobernanza", "path": "rules/AGENTS.md", "title": "Dynamic Web Architect (DWA) — Architectural Governance Guardrails", "bytes": 2219, "content": "# Dynamic Web Architect (DWA) — Architectural Governance Guardrails\n\nWhen creating, structuring, refactoring, or auditing a web project (or when the user invokes `/dynamic-web-architect`, `/architect`, `/place-file`, `/promote`, or `/audit-arch`):\n\n1. **Check Source of Truth First**: If `architecture-manifest.json` or `ARCHITECTURE.md` exists in the workspace root, read it before creating or moving files and preserve its declared pattern, boundaries, and path aliases (`@/*`).\n2. **Enforce Unidirectional DAG**: Maintain strict downward dependencies (`app/pages/routes -> features -> shared/core`; or `interfaces -> application -> domain` in Hexagonal). Never import internal files across sibling features (`features/a/*` must not import `features/b/components/*`).\n3. **Standardize Naming & Controlled Barrels**: Use `kebab-case` directories, `PascalCase` UI components, `useCamelCase` hooks, and semantic suffixes (`*.service.ts`, `*.use-case.ts`, `*.schema.ts`, `*.types.ts`, `*.util.ts`). Never create generic `helpers/`, `misc/`, or `common/` folders, and avoid internal sub-barrels inside `shared/ui/` or `features/*/components/`.\n4. **Co-location & Shared Promotion**: Default new domain files inside their owning feature. When `>= 2` features require the same resource, promote it to `src/shared/` (or `src/core/`) and update imports using `@/*` path aliases.\n5. **Security & Non-Overengineering**: Keep AI SDKs (`@google/genai`, `openai`) and DB/secret clients strictly inside server-only `src/core/ai/` or `src/infrastructure/` (never inside `\"use client\"` files). Do not impose heavy enterprise patterns on small landing pages or prototypes.\n6. **Read-Only by Default**: Architectural audits, classifications, and placement advice do not authorize file mutations; apply disk changes only when explicitly requested by the user.\n7. **Deterministic MCP & Boundary Guard**: Prefer read-only `dwa` MCP tools (`dwa_classify`, `dwa_place_file`, `dwa_audit`, `dwa_promote_preview`, `dwa_migrate_check`, `dwa_diagram`) or `bin/dwa.cjs` before manual folder guesses. The `PostToolUse` boundary guard runs read-only and non-destructively only when `architecture-manifest.json` exists (or `DWA_BOUNDARY_GUARD=1`).\n"}, {"id": "doc_5", "group": "docs/", "path": "docs/01-architecture-and-dag.md", "title": "01 — Arquitectura y Reglas DAG de Dynamic Web Architect (`DWA v2.0`)", "bytes": 1556, "content": "# 01 — Arquitectura y Reglas DAG de Dynamic Web Architect (`DWA v2.0`)\n\n**Dynamic Web Architect (`dwa`)** actúa como motor determinista de clasificación de proyectos web, enrutamiento de archivos, promoción de acoplamiento compartido, auditoría estructural DAG y gobernanza evolutiva.\n\n## Invariantes Arquitectónicos Fundamentales\n\n1. **Fuente de Verdad en Raíz:** Antes de crear o mover archivos, leer `architecture-manifest.json` o `ARCHITECTURE.md` para preservar el patrón declarado, fronteras y alias (`@/*`).\n2. **DAG Unidireccional Estricto:** Mantener dependencias descendentes (`app/pages/routes -> features -> shared/core`; o `interfaces -> application -> domain` en Hexagonal). Prohibido importar archivos internos entre *features* hermanas (`features/a/*` no debe importar `features/b/components/*`).\n3. **Nomenclatura y Barrels Controlados:** Directorios en `kebab-case`, componentes UI en `PascalCase`, hooks `useCamelCase` y sufijos semánticos (`*.service.ts`, `*.use-case.ts`, `*.schema.ts`, `*.types.ts`, `*.util.ts`). Prohibidas carpetas genéricas (`helpers/`, `misc/`, `common/`).\n4. **Co-localización y Promoción Compartida:** Todo archivo nuevo nace dentro de su *feature* propietaria; cuando `>= 2` *features* requieren el mismo recurso, se promueve a `src/shared/` (o `src/core/`) actualizando imports vía `@/*`.\n5. **Seguridad y No Sobre-Ingeniería:** Los SDKs de IA (`@google/genai`, `openai`) y clientes de BD/secretos viven únicamente en `src/core/ai/` o `src/infrastructure/` (nunca en archivos `\"use client\"`).\n"}, {"id": "doc_6", "group": "docs/", "path": "docs/02-adapters-and-hooks.md", "title": "Adaptadores Multi-Host, Servidor MCP y Boundary Guard", "bytes": 1422, "content": "# Adaptadores Multi-Host, Servidor MCP y Boundary Guard\n\n## 1. Servidor MCP (`src/mcp/server.cjs`) — 6 Herramientas\n\n| Herramienta | Propósito |\n|---|---|\n| `dwa_classify` | Clasifica contexto de proyecto contra 6 patrones canónicos y 14 frameworks. |\n| `dwa_place_file` | Asigna ruta canónica normalizada y revisa impacto en barriles. |\n| `dwa_audit` | Ejecuta el linter estático DAG con Health Score (0–100). |\n| `dwa_promote_preview` | Previsualiza promoción a `src/shared/` o `src/core/` sin mutar archivos. |\n| `dwa_migrate_check` | Evalúa migración evolutiva bajo el Guardarraíl de Costo de Transición. |\n| `dwa_diagram` | Genera proyecciones de arquitectura del proyecto. |\n\n## 2. Hook `PostToolUse` (`hooks.json`)\n\n`hooks.json` registra `dwa-boundary-guard` (`PostToolUse` sobre `write_to_file`, `replace_file_content`, `multi_replace_file_content`, `edit_file`, `write_file`), ejecutando `node scripts/dwa-boundary-guard.cjs` con timeout de 5s en modo de solo lectura cuando `architecture-manifest.json` existe o `DWA_BOUNDARY_GUARD=1`.\n\n## 3. Adaptadores Portables y Targets\n\n- `portable-adapters/` provee guías para `antigravity`, `chatgpt`, `codex` y `vscode`.\n- `npm run build:targets` (`scripts/build-host-packages.cjs`) construye `dist/targets/{antigravity,gemini-cli,openai-chatgpt,opencode,vscode-codex}` y `npm run validate:packages` (`scripts/validate-packages.cjs`) valida su integridad.\n"}, {"id": "doc_7", "group": "docs/", "path": "docs/03-quickstart-and-cli.md", "title": "03 — Quickstart, CLI (`bin/dwa.cjs`) y Validación", "bytes": 1123, "content": "# 03 — Quickstart, CLI (`bin/dwa.cjs`) y Validación\n\n## Comandos Principales del CLI\n\nEl CLI determinista `bin/dwa.cjs` expone los siguientes flujos:\n- `classify` — Clasifica la topología del proyecto web.\n- `init` — Inicializa estructura y manifiesto (`architecture-manifest.json`).\n- `place-file` — Determina la ruta exacta de colocación según patrón y fronteras DAG.\n- `audit` — Ejecuta auditoría estructural DAG sin mutar archivos.\n- `promote` — Previsualiza/ejecuta promoción de código compartido (`>= 2` features).\n- `sync` / `migrate` — Sincroniza contratos y evalúa migraciones evolutivas.\n- `diagram` — Genera representación estructural del grafo de módulos.\n\n## Herramientas MCP (`dwa_*`) y Seguridad\n\nEl servidor MCP `dwa` expone 6 herramientas de solo lectura/análisis (`dwa_classify`, `dwa_place_file`, `dwa_audit`, `dwa_promote_preview`, `dwa_migrate_check`, `dwa_diagram`). Las auditorías son de solo lectura por defecto y no modifican el disco sin autorización expresa.\n\n## Verificación Local\n\n```powershell\nnpm.cmd test\nnpm.cmd run validate\nnpm.cmd run validate:packages\n```\n"}, {"id": "doc_8", "group": "docs/", "path": "docs/README.md", "title": "Dynamic Web Architect (DWA v2.0) — Documentación", "bytes": 1405, "content": "# Dynamic Web Architect (DWA v2.0) — Documentación\n\nÍndice de documentación técnica y operativa de **Dynamic Web Architect**.\n\n## Documentos de Raíz\n\n- [README.md](../README.md) — Capacidades principales, CLI (`classify`, `init`, `place-file`, `audit`, `promote`, `sync`, `migrate`, `diagram`), MCP y verificación.\n- [MULTI_HOST_HANDOFF.md](../MULTI_HOST_HANDOFF.md) — Instalación y empaquetado multi-host (`antigravity`, `gemini-cli`, `openai-chatgpt`, `opencode`, `vscode-codex`).\n- [rules/AGENTS.md](../rules/AGENTS.md) — Reglas de gobernanza arquitectónica.\n- [ARCHITECTURE.md](../ARCHITECTURE.md) — Arquitectura propia del repositorio DWA.\n\n## Guías Modulares (`docs/`)\n\n| Documento | Propósito |\n|---|---|\n| [01-architecture-and-dag.md](01-architecture-and-dag.md) | Invariantes DAG unidireccionales, co-localización, promoción compartida y seguridad. |\n| [TOOL_SPECIFICATION.md](TOOL_SPECIFICATION.md) | Especificación técnica de herramientas, comandos CLI y contratos de salida. |\n| [02-adapters-and-hooks.md](02-adapters-and-hooks.md) | Adaptadores portables, 6 herramientas MCP `dwa_*` y hook `PostToolUse` (`hooks.json`). |\n| [03-quickstart-and-cli.md](03-quickstart-and-cli.md) | Quickstart del CLI `bin/dwa.cjs`, servidor MCP y validación local. |\n| [dwa-docs-spa.html](dwa-docs-spa.html) | Versión documental combinada e interactiva (HTML offline autocontenido). |\n"}, {"id": "doc_9", "group": "docs/", "path": "docs/TOOL_SPECIFICATION.md", "title": "Especificación Técnica Completa: Dynamic Web Architect (DWA v2.0)", "bytes": 10032, "content": "# Especificación Técnica Completa: Dynamic Web Architect (DWA v2.0)\n\n## 1. Propósito, Alcance y Valor Estratégico\n\n**Dynamic Web Architect (DWA)** es un motor determinista de decisión arquitectónica, generador de scaffolding, enrutador dinámico de archivos y auditor estructural (linter DAG) para proyectos web modernos, diseñado como una **Skill + Plugin + CLI cero-dependencias** utilizable en **Antigravity, OpenAI Codex, ChatGPT y Visual Studio Code** mediante el comando `/dynamic-web-architect` o activación automática contextual.\n\nResuelve cuatro problemas crónicos del desarrollo asistido por IA y equipos humanos:\n1. **Caos estructural inicial y sobre-ingeniería**: Evita tanto la creación improvisada de carpetas sin fronteras como la sobre-arquitectura de micrositios simples.\n2. **Deriva durante el crecimiento del proyecto**: Responde de forma determinista dónde ubicar cada nuevo componente, hook, servicio, esquema o adaptador (`place-file`) y cuándo promover activos compartidos (`promote`) sin romper importaciones.\n3. **Erosión silenciosa de fronteras y regresiones de bundlers**: Detecta dependencias circulares, imports cruzados ilegales entre features, barriles internos que rompen *tree-shaking* o contaminan Server Components en Next.js con `\"use client\"`, carpetas saturadas (`>10` archivos sueltos) y fuga de SDKs de servidor/IA (`@google/genai`, `pg`, `prisma`, `stripe`) hacia el cliente.\n4. **Fragmentación entre plataformas de IA**: Unifica las mismas reglas, esquema `architecture-manifest.json` (JSON Schema Draft 2020-12) y CLI reproducible en Node.js (`>= 18`, 0 dependencias de producción) para Antigravity, Codex, ChatGPT y VS Code.\n\n---\n\n## 2. Arquitectura Interna del Sistema (Dogfooding Feature-Driven)\n\nDWA aplica sobre su propio código el patrón `feature-driven-screaming` con DAG unidireccional estricto:\n\n```mermaid\nflowchart TD\n  CLI[\"bin/dwa.cjs (CLI Shell)\"] --> Facade[\"src/index.cjs (Public Facade)\"]\n  Facade --> Scaffolding[\"src/features/scaffolding\"]\n  Facade --> Routing[\"src/features/routing\"]\n  Facade --> Auditing[\"src/features/auditing\"]\n  Facade --> Evolution[\"src/features/evolution\"]\n  Scaffolding --> Core[\"src/core (constants, jsonc, naming, classifier, import-parser)\"]\n  Routing --> Core\n  Auditing --> Core\n  Evolution --> Core\n```\n\n### Componentes Nucleares\n- **`src/core/classifier.cjs`**: Motor de puntuación en **6 ejes** (`presentation`, `domainComplexity`, `dataAndState`, `securityAndCompliance`, `multiAppScale`, `backendAutonomy`), extractor bilingüe (ES/EN) de sustantivos de negocio (*Screaming Check*), detector de **14 frameworks/stacks**, detector de perfiles verticales regulados (`healthcare`, `fintech`, `ecommerce`, `saas`) y detector de SDKs de IA (`@google/genai`, `openai`, `ai`).\n- **`src/core/jsonc.cjs`**: Parser JSONC libre de dependencias que limpia comentarios `//`, bloques `/* */` y comas finales sin corromper URLs ni cadenas literales, garantizando lectura fiable de `tsconfig.json` y `jsconfig.json`.\n- **`src/core/naming.cjs`**: Normalizador y validador de convenciones (`kebab-case` para directorios, `PascalCase` para componentes UI, `useCamelCase` para hooks, sufijos semánticos `.service`, `.api`, `.use-case`, `.schema`, `.types`, `.util`, `.store`, `.controller`, `.repository`, `.entity`, `.dto`, `.test`).\n- **`src/core/import-parser.cjs`**: Extractor estático de imports ESM/CJS/dinámicos/re-exports, resolvedor de rutas relativas y aliases `@/*`, y detector de directivas `\"use client\"`.\n- **`src/features/scaffolding/`**: Generación de `architecture-manifest.json` (con checksum SHA-256), `ARCHITECTURE.md` (con diagrama Mermaid DAG y preservación de notas ADR bajo `<!-- DWA:CUSTOM_NOTES_START -->`), árbol ASCII y scripts reproducibles PowerShell + Bash.\n- **`src/features/routing/`**: Enrutador `place-file` y promotor `promote` con reescritura automática de imports (consumidores + imports internos del archivo movido) y vista previa segura `dry-run` por defecto.\n- **`src/features/auditing/`**: Linter estructural `audit` con detector de ciclos DFS, validación de reglas DAG por capa, pureza de dominio Hexagonal, control de barriles, densidad de archivos sueltos, pureza de Routing Shell, imports relativos profundos (`../../../`) y guardia de seguridad cliente/servidor + SDKs IA deprecados, produciendo un **Health Score (0–100)**.\n- **`src/features/evolution/`**: Reconciliador `sync` y planificador evolutivo `migrate` gobernado por el **Guardarraíl de Costo de Transición** (*Valor Estratégico > Costo de Implementación + Riesgo de Migración + Fatiga Operativa*).\n\n---\n\n## 3. Matriz de Patrones Arquitectónicos (6 Patrones Canónicos)\n\n| Patrón | Complejidad | Casos de Uso Óptimos | Estructura Base | Regla DAG Principal |\n| :--- | :--- | :--- | :--- | :--- |\n| `classic-by-type` | Baja | Landing pages, portfolios, sitios estáticos (HTML/CSS/JS, Astro) | `src/{assets,styles,scripts,pages,components}` | `pages -> components -> scripts/styles` |\n| `atomic-design` | Media | Sistemas de diseño, librerías UI, Storybook, Web Components | `src/{tokens,components/{atoms,molecules,organisms,templates},hooks,utils,types}` | `templates -> organisms -> molecules -> atoms -> tokens/utils/hooks` |\n| `feature-driven-screaming` | Alta | Web Apps, SaaS, E-Commerce, CRM, ERP, Dashboards (Next.js, React, Vue, Angular, Nuxt, SvelteKit) | `src/{app\\|pages\\|routes,features/<dom>,shared/{ui,hooks,utils,types},core/{config,api,store,ai,security}}` | `shell -> features/* -> shared/core`; cero imports internos entre features hermanas |\n| `hexagonal-clean` | Media–Alta | APIs REST/GraphQL, Microservicios, Workers (Node/TS, Python FastAPI, Go) | `src/` o `internal/` `{domain,application,infrastructure,interfaces,shared}` | `interfaces -> application -> domain`; `domain` 100% libre de frameworks/ORMs |\n| `modular-monolith-fullstack` | Alta | Plataformas fullstack / BFF unificadas sin sobrecoste de microservicios | `src/{app,modules/<dom>/{domain,application,ui,api},shared,core}` | `app -> modules/* -> shared/core` |\n| `monorepo-workspaces` | Muy Alta | Ecosistemas multi-app (Web + Admin + API + paquetes compartidos; Turborepo/Nx/pnpm) | `apps/{web,admin,api}`, `packages/{ui,domain,config,utils}` | `apps/* -> packages/*`; `packages/utils` sin dependencias internas |\n\n---\n\n## 4. Refinamientos e Innovaciones respecto al Borrador Original\n\n1. **Motor CLI ejecutable y auditable (`bin/dwa.cjs`)**: Las reglas dejan de ser texto declarativo puro para convertirse en validación determinista con código de salida CI/CD (`0` pass, `1` error estructural).\n2. **Sexto patrón (`modular-monolith-fullstack`) y detección de 14 stacks**: Cubre BFFs fullstack modernos, Python FastAPI, Go (`internal/`), SvelteKit (`src/routes`), Nuxt, Astro y Angular.\n3. **Detector real de dependencias circulares (DFS)** + **Health Score cuantitativo (0–100)**.\n4. **Parser JSONC nativo**: Lee `tsconfig.json` / `jsconfig.json` con comentarios y comas finales sin romperse ni requerir dependencias externas.\n5. **Protección de fronteras IA / Servidor (`CLIENT_SERVER_LEAK` y `DEPRECATED_AI_SDK`)**: Aísla `@google/genai`, `openai`, `pg`, `prisma` y `stripe` en módulos server-only y detecta imports de SDKs deprecados (`@google/generative-ai`).\n6. **Guardarraíl de Costo de Transición (`dwa migrate`)**: Inspirado en IntentOrbit v3.0, evita re-arquitecturas prematuras cuando el refinamiento incremental entrega >=80% del valor con <=20% del riesgo.\n7. **Integración ecosistémica no redundante**: Coexiste limpiamente con Knowledge Diagram Engine (exportando Mermaid DAG y respetando mereología workspace/repo/package y metadatos consultivos), Omni Engine V5 (clasificación multi-eje, perfiles verticales regulados y handoff a `ArchitectureSuiteEngine` / `AdaptiveWebEngine`), IntentOrbit y `gemini-api-dev`.\n8. **Seguridad operativa (`dry-run` por defecto)**: Ninguna mutación en disco ocurre durante auditorías, clasificaciones o previsualizaciones sin `--apply` o autorización explícita.\n\n---\n\n## 5. Interfaz de Comandos y Contrato de Salida\n\n### Comandos en IDE / Chat (`/dynamic-web-architect`)\n- `/dynamic-web-architect init [contexto]` (aliases: `/architect init`, `/scaffold`)\n- `/dynamic-web-architect place-file <archivo> [contexto]` (alias: `/place-file`)\n- `/dynamic-web-architect promote <ruta>` (alias: `/promote`)\n- `/dynamic-web-architect audit [ruta]` (alias: `/audit-arch`)\n- `/dynamic-web-architect sync [ruta]` (alias: `/architect sync`)\n- `/dynamic-web-architect migrate <patron-destino>`\n\n### Contrato de Verdad Única (`architecture-manifest.json`)\nValidado contra `schemas/architecture-manifest.schema.json` (Draft 2020-12), incluye:\n- `schemaVersion`, `project`, `pattern`, `complexityLevel`, `complexityScores`\n- `stack` (`framework`, `language`, `runtime`, `packageManager`, `aiSdk`)\n- `routingShell`, `pathAliases`, `boundaries`, `importRules`\n- `namingConventions`, `barrelPolicy`, `securityProfile`\n- `maxLooseFilesPerDirectory`, `promotionThreshold`, `activeFeatures`\n- `evolution` (`nextRecommendedPattern`, `migrationTriggers`)\n- `metadata` (`generatedBy`, `createdAt`, `updatedAt`, `manifestChecksum` SHA-256, `lastHealthScore`)\n\n---\n\n## 6. Distribución y Compatibilidad Multiplataforma\n\n| Plataforma | Mecanismo de Carga | Activación |\n| :--- | :--- | :--- |\n| **Antigravity** | `plugin.json` + `skills/dynamic-web-architect/SKILL.md` + `rules/AGENTS.md` | `/dynamic-web-architect` o automática |\n| **Codex** | `.codex-plugin/plugin.json` + `skills/dynamic-web-architect/SKILL.md` | `$dynamic-web-architect`, `@dynamic-web-architect`, `/dynamic-web-architect` |\n| **ChatGPT** | `.codex-plugin/plugin.json` + `portable-adapters/chatgpt/GPT_INSTRUCTIONS.md` | `/dynamic-web-architect` o lenguaje natural |\n| **VS Code** | `.github/prompts/dynamic-web-architect.prompt.md` + `.github/instructions/dynamic-web-architect.instructions.md` + `tasks.template.json` | `/dynamic-web-architect` en Copilot Chat + gobernanza automática en `src/**` |\n"}]</script>
 <script>
 (function(){
   const docs = JSON.parse(document.getElementById('docs-payload').textContent);
+  const byPath = new Map(docs.map(d => [d.path.toLowerCase(), d]));
+  const backlinksMap = new Map(docs.map(d => [d.id, []]));
+
   const navEl = document.getElementById('nav');
+  const mainEl = document.getElementById('main-pane');
   const contentEl = document.getElementById('content');
   const pathEl = document.getElementById('doc-path');
   const countEl = document.getElementById('doc-count');
   const searchEl = document.getElementById('search');
+  const backBtn = document.getElementById('back-btn');
+  const tocBox = document.getElementById('toc-box');
+  const tocLinks = document.getElementById('toc-links');
+  const backlinksBox = document.getElementById('backlinks-box');
+  const backlinkList = document.getElementById('backlink-list');
+
   let activeId = docs[0] ? docs[0].id : null;
+  const historyStack = [];
+
+  function resolveDocTarget(fromPath, href) {
+    if (!href || /^https?:|^mailto:|^file:|^#/i.test(href)) return null;
+    const clean = href.split('#')[0].split('?')[0].replace(/\\/g, '/').trim();
+    if (!clean) return null;
+    const baseParts = fromPath.split('/'); baseParts.pop();
+    for (const seg of clean.split('/')) {
+      if (!seg || seg === '.') continue;
+      if (seg === '..') { if (baseParts.length) baseParts.pop(); }
+      else baseParts.push(seg);
+    }
+    const candidate = baseParts.join('/').toLowerCase();
+    return byPath.get(candidate) || byPath.get(clean.toLowerCase()) || null;
+  }
+
+  // Precompute backlinks graph across embedded documents
+  const linkRe = /\[([^\]]+)\]\(([^)]+)\)/g;
+  for (const src of docs) {
+    let m; linkRe.lastIndex = 0;
+    const seenTargets = new Set();
+    while ((m = linkRe.exec(src.content)) !== null) {
+      const tgt = resolveDocTarget(src.path, m[2]);
+      if (tgt && tgt.id !== src.id && !seenTargets.has(tgt.id)) {
+        seenTargets.add(tgt.id);
+        backlinksMap.get(tgt.id).push(src);
+      }
+    }
+  }
 
   function esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  function inlineMd(s) {
+  function slugify(s) {
+    return 'sec-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function inlineMd(s, fromPath) {
     let out = esc(s);
     out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
     out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span title="$2" style="color:var(--accent);text-decoration:underline">$1</span>');
+    out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+      const target = resolveDocTarget(fromPath, href);
+      if (target) {
+        return '<a class="wiki-link" data-doc-id="' + esc(target.id) + '" title="' + esc(target.path) + '">' + label + '</a>';
+      }
+      return '<span class="ext-ref" title="' + esc(href) + '">' + label + '</span>';
+    });
     return out;
   }
-  function renderMd(md) {
+  function renderDiagramPreview(lang, codeLines) {
+    const raw = codeLines.join('\n');
+    const edges = [];
+    for (const l of codeLines) {
+      const m = l.match(/([A-Za-z0-9_\[\]"\s.-]+?)\s*(?:-->|-.->|==>|->)\s*(?:\|[^|]+\|\s*)?([A-Za-z0-9_\[\]"\s.-]+)/);
+      if (m) edges.push([m[1].trim().slice(0, 36), m[2].trim().slice(0, 36)]);
+    }
+    let preview = '';
+    if (edges.length > 0) {
+      preview = '<div class="diagram-flow">' + edges.slice(0, 8).map(e =>
+        '<span class="d-node">' + esc(e[0]) + '</span><span class="d-arrow">→</span><span class="d-node">' + esc(e[1]) + '</span>'
+      ).join('') + '</div>';
+    }
+    return '<div class="diagram-card"><div class="diagram-head">Diagrama (' + esc(lang || 'mermaid') + ')</div>' + preview + '<pre><code>' + esc(raw) + '</code></pre></div>';
+  }
+  function renderMd(md, fromPath) {
     const lines = md.replace(/\r\n/g, '\n').split('\n');
-    let html = '', inCode = false, inList = false, inTable = false, tableHeaderDone = false;
+    let html = '', inCode = false, codeLang = '', codeBuf = [], inList = false, inTable = false;
+    const headings = [];
     function closeLists() { if (inList) { html += '</ul>'; inList = false; } }
-    function closeTable() { if (inTable) { html += '</tbody></table>'; inTable = false; tableHeaderDone = false; } }
+    function closeTable() { if (inTable) { html += '</tbody></table>'; inTable = false; } }
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       if (line.trim().startsWith('```')) {
         closeLists(); closeTable();
-        if (!inCode) { html += '<pre><code>'; inCode = true; }
-        else { html += '</code></pre>'; inCode = false; }
+        if (!inCode) {
+          inCode = true; codeLang = line.trim().slice(3).trim().toLowerCase(); codeBuf = [];
+        } else {
+          if (codeLang === 'mermaid' || codeLang === 'mmd') html += renderDiagramPreview(codeLang, codeBuf);
+          else html += '<pre><code>' + esc(codeBuf.join('\n')) + '</code></pre>';
+          inCode = false; codeLang = ''; codeBuf = [];
+        }
         continue;
       }
-      if (inCode) { html += esc(line) + '\n'; continue; }
+      if (inCode) { codeBuf.push(line); continue; }
       if (/^\s*\|.*\|\s*$/.test(line)) {
         closeLists();
         const cells = line.trim().slice(1,-1).split('|').map(c => c.trim());
-        if (cells.every(c => /^:?-{2,}:?$/.test(c))) { tableHeaderDone = true; continue; }
+        if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
         if (!inTable) {
-          html += '<table><thead><tr>' + cells.map(c => '<th>' + inlineMd(c) + '</th>').join('') + '</tr></thead><tbody>';
-          inTable = true; tableHeaderDone = false;
+          html += '<table><thead><tr>' + cells.map(c => '<th>' + inlineMd(c, fromPath) + '</th>').join('') + '</tr></thead><tbody>';
+          inTable = true;
         } else {
-          html += '<tr>' + cells.map(c => '<td>' + inlineMd(c) + '</td>').join('') + '</tr>';
+          html += '<tr>' + cells.map(c => '<td>' + inlineMd(c, fromPath) + '</td>').join('') + '</tr>';
         }
         continue;
       } else { closeTable(); }
@@ -119,25 +223,27 @@
         closeLists();
         const m = line.match(/^(#{1,3})\s+(.*)$/);
         const lvl = m[1].length;
-        html += '<h' + lvl + '>' + inlineMd(m[2]) + '</h' + lvl + '>';
+        const hid = slugify(m[2]) + '-' + headings.length;
+        headings.push({ lvl, text: m[2].replace(/`/g,''), id: hid });
+        html += '<h' + lvl + ' id="' + hid + '">' + inlineMd(m[2], fromPath) + '</h' + lvl + '>';
       } else if (/^>\s?/.test(line)) {
         closeLists();
-        html += '<blockquote>' + inlineMd(line.replace(/^>\s?/, '')) + '</blockquote>';
+        html += '<blockquote>' + inlineMd(line.replace(/^>\s?/, ''), fromPath) + '</blockquote>';
       } else if (/^\s*[-*]\s+/.test(line)) {
         if (!inList) { html += '<ul>'; inList = true; }
-        html += '<li>' + inlineMd(line.replace(/^\s*[-*]\s+/, '')) + '</li>';
+        html += '<li>' + inlineMd(line.replace(/^\s*[-*]\s+/, ''), fromPath) + '</li>';
       } else if (line.trim() === '---') {
         closeLists(); html += '<hr style="border:0;border-top:1px solid var(--border);margin:16px 0">';
       } else if (line.trim() === '') {
         closeLists();
       } else {
         closeLists();
-        html += '<p>' + inlineMd(line) + '</p>';
+        html += '<p>' + inlineMd(line, fromPath) + '</p>';
       }
     }
     closeLists(); closeTable();
-    if (inCode) html += '</code></pre>';
-    return html;
+    if (inCode) html += '<pre><code>' + esc(codeBuf.join('\n')) + '</code></pre>';
+    return { html, headings };
   }
 
   function renderNav(filterText) {
@@ -157,24 +263,62 @@
         btn.className = 'nav-item' + (d.id === activeId ? ' active' : '');
         btn.textContent = d.title;
         btn.title = d.path;
-        btn.onclick = () => selectDoc(d.id);
+        btn.onclick = () => selectDoc(d.id, true);
         navEl.appendChild(btn);
       });
     });
   }
 
-  function selectDoc(id) {
+  function selectDoc(id, pushHistory) {
     const doc = docs.find(d => d.id === id) || docs[0];
     if (!doc) return;
+    if (pushHistory && activeId && activeId !== doc.id) historyStack.push(activeId);
+    backBtn.disabled = historyStack.length === 0;
     activeId = doc.id;
     pathEl.textContent = doc.path + ' (' + doc.bytes + ' B)';
-    contentEl.innerHTML = renderMd(doc.content);
+    const rendered = renderMd(doc.content, doc.path);
+    contentEl.innerHTML = rendered.html;
+    contentEl.querySelectorAll('a.wiki-link').forEach(a => {
+      a.addEventListener('click', ev => { ev.preventDefault(); selectDoc(a.dataset.docId, true); });
+    });
+
+    if (rendered.headings.length > 1) {
+      tocBox.hidden = false;
+      tocLinks.innerHTML = '';
+      rendered.headings.forEach(h => {
+        const a = document.createElement('a');
+        a.className = 'toc-link lvl' + h.lvl;
+        a.textContent = h.text;
+        a.onclick = () => { const el = document.getElementById(h.id); if (el) el.scrollIntoView({ behavior: 'smooth' }); };
+        tocLinks.appendChild(a);
+      });
+    } else { tocBox.hidden = true; }
+
+    const incoming = backlinksMap.get(doc.id) || [];
+    if (incoming.length > 0) {
+      backlinksBox.hidden = false;
+      backlinkList.innerHTML = '';
+      incoming.forEach(src => {
+        const b = document.createElement('button');
+        b.className = 'backlink-chip';
+        b.textContent = src.title + ' (' + src.path + ')';
+        b.onclick = () => selectDoc(src.id, true);
+        backlinkList.appendChild(b);
+      });
+    } else { backlinksBox.hidden = true; }
+
+    mainEl.scrollTop = 0;
     renderNav(searchEl.value);
   }
 
+  backBtn.addEventListener('click', () => {
+    if (!historyStack.length) return;
+    const prev = historyStack.pop();
+    selectDoc(prev, false);
+  });
   searchEl.addEventListener('input', () => renderNav(searchEl.value));
   document.getElementById('theme-btn').addEventListener('click', () => document.body.classList.toggle('light'));
-  selectDoc(activeId);
+  selectDoc(activeId, false);
 })();
 </script>
 </body>
