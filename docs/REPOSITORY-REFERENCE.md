@@ -1,6 +1,6 @@
 # Manual técnico y documental: Dynamic Web Architect
 
-**Fuente revisada:** `D:\CODESPACES\DWAdynamic-web-architect`  
+**Fuente revisada:** `<workspace>/DWAdynamic-web-architect`  
 **Corte:** 2026-12-03  
 **Versión de paquete declarada:** `2.0.0`  
 **Git observado:** rama `main`, HEAD `c31995e6f047b4ee51256260f37a5d459c8b5dcd`, igual al último commit `main` consultado en GitHub. Ese commit modifica la SPA documental. `git status --short` falla en el entorno de lectura («must be run in a work tree»), por lo que limpieza del working tree no es determinable.  

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DWAdynamic-web-architect",
+  "authority": "canonical",
+  "representations": {
+    "markdown": [
+      "README.md",
+      "ARCHITECTURE.md",
+      "MULTI_HOST_HANDOFF.md",
+      "rules/AGENTS.md",
+      "docs/README.md",
+      "docs/REPOSITORY-REFERENCE.md",
+      "docs/01-architecture-and-dag.md",
+      "docs/TOOL_SPECIFICATION.md",
+      "docs/02-adapters-and-hooks.md",
+      "docs/03-quickstart-and-cli.md"
+    ],
+    "html": [
+      "docs/dwa-docs-spa.html"
+    ],
+    "structured": [
+      "architecture-manifest.json",
+      "plugin.json",
+      "mcp_config.json",
+      "hooks.json"
+    ]
+  },
+  "updated_at": "2026-12-03"
+}
